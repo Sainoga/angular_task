@@ -1,0 +1,18 @@
+<div class="search-bar">
+  <div class="search-bar__container">
+    <input
+      type="text"
+      [(ngModel)]="searchQuery"
+      (input)="onSearch()"
+      placeholder="Поиск фильмов..."
+      class="search-bar__input"
+    >
+    <button
+      *ngIf="searchQuery"
+      (click)="onClear()"
+      class="search-bar__clear"
+    >
+      ×
+    </button>
+  </div>
+</div>

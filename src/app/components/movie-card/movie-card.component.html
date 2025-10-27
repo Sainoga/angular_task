@@ -1,0 +1,26 @@
+<div class="movie-card" [attr.data-id]="movie.id">
+  <div class="movie-card__image-container">
+    <img 
+      [src]="movie.image" 
+      [alt]="movie.title"
+      class="movie-card__image"
+      loading="lazy"
+    >
+    <div class="movie-card__rating">
+      ⭐ {{ movie.rating }}
+    </div>
+  </div>
+  
+  <div class="movie-card__content">
+    <h3 class="movie-card__title">{{ movie.title }}</h3>
+    <div class="movie-card__meta">
+      <span class="movie-card__year">{{ movie.year }}</span>
+      <span class="movie-card__duration">{{ movie.duration }}</span>
+    </div>
+    <p class="movie-card__genre">{{ movie.genre }}</p>
+    <p class="movie-card__description">{{ movie.description }}</p>
+    <div class="movie-card__director">
+      Режиссер: {{ movie.director }}
+    </div>
+  </div>
+</div>

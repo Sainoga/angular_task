@@ -1,0 +1,39 @@
+<app-header></app-header>
+
+<main class="catalog">
+  <div class="container">
+    <app-search-bar 
+      (search)="onSearch($event)"
+    ></app-search-bar>
+
+    <div *ngIf="isLoading" class="catalog__loading">
+      <app-loading-spinner></app-loading-spinner>
+    </div>
+
+    <div *ngIf="error && !isLoading" class="catalog__error">
+      {{ error }}
+      <button (click)="loadMovies()" class="catalog__retry-btn">
+        Попробовать снова
+      </button>
+    </div>
+
+    <div *ngIf="!isLoading && !error">
+      <div *ngIf="filteredMovies.length === 0 && searchQuery" class="catalog__empty">
+        😔 Фильмы по запросу "{{ searchQuery }}" не найдены
+      </div>
+
+      <div *ngIf="filteredMovies.length > 0" class="catalog__info">
+        Найдено фильмов: {{ filteredMovies.length }}
+        <span *ngIf="searchQuery">по запросу "{{ searchQuery }}"</span>
+      </div>
+
+      <div class="catalog__grid">
+        <app-movie-card 
+          *ngFor="let movie of filteredMovies; trackBy: trackByMovieId"
+          [movie]="movie"
+          class="catalog__card"
+        ></app-movie-card>
+      </div>
+    </div>
+  </div>
+</main>
